@@ -2,6 +2,7 @@
   "engines": {
     "node": ">=14.0.0"
   },
+  "type": "module",
   "scripts": {
     "dev": "vitepress",
     "build": "vitepress build",
@@ -13,7 +14,8 @@
     "@vue/theme": "^2.2.4",
     "dynamics.js": "^1.1.5",
     "gsap": "^3.9.0",
-    "vitepress": "1.0.0-beta.7",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-llms": "^1.1.4",
     "vue": "^3.3.4"
   },
   "devDependencies": {
