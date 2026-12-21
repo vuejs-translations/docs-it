@@ -1,18 +1,18 @@
-# Built-in Special Attributes {#built-in-special-attributes}
+# Attributi speciali integrati {#built-in-special-attributes}
 
 ## key {#key}
 
-The `key` special attribute is primarily used as a hint for Vue's virtual DOM algorithm to identify vnodes when diffing the new list of nodes against the old list.
+L'attributo speciale `key` è usato principalmente come suggerimento per l'algoritmo del DOM virtuale di Vue, per identificare i vnode quando confronta la nuova lista di nodi con la vecchia.
 
-- **Expects:** `number | string | symbol`
+- **Valore atteso:** `number | string | symbol`
 
-- **Details**
+- **Dettagli**
 
-  Without keys, Vue uses an algorithm that minimizes element movement and tries to patch/reuse elements of the same type in-place as much as possible. With keys, it will reorder elements based on the order change of keys, and elements with keys that are no longer present will always be removed / destroyed.
+  Senza key, Vue usa un algoritmo che minimizza lo spostamento degli elementi e cerca di aggiornare/riutilizzare gli elementi dello stesso tipo sul posto il più possibile. Con le key, riordinerà gli elementi in base al cambiamento di ordine delle key, e gli elementi con key non più presenti saranno sempre rimossi / distrutti.
 
-  Children of the same common parent must have **unique keys**. Duplicate keys will cause render errors.
+  I figli dello stesso genitore comune devono avere **key univoche**. Key duplicate causeranno errori di rendering.
 
-  The most common use case is combined with `v-for`:
+  Il caso d'uso più comune è in combinazione con `v-for`:
 
   ```vue-html
   <ul>
@@ -20,12 +20,12 @@ The `key` special attribute is primarily used as a hint for Vue's virtual DOM al
   </ul>
   ```
 
-  It can also be used to force replacement of an element/component instead of reusing it. This can be useful when you want to:
+  Può anche essere usato per forzare la sostituzione di un elemento/componente invece del suo riutilizzo. Può essere utile quando si vuole:
 
-  - Properly trigger lifecycle hooks of a component
-  - Trigger transitions
+  - Attivare correttamente gli hook del ciclo di vita di un componente
+  - Attivare le transizioni
 
-  For example:
+  Per esempio:
 
   ```vue-html
   <transition>
@@ -33,34 +33,34 @@ The `key` special attribute is primarily used as a hint for Vue's virtual DOM al
   </transition>
   ```
 
-  When `text` changes, the `<span>` will always be replaced instead of patched, so a transition will be triggered.
+  Quando `text` cambia, lo `<span>` sarà sempre sostituito invece di aggiornato, quindi verrà attivata una transizione.
 
-- **See also** [Guide - List Rendering - Maintaining State with `key`](/guide/essentials/list#maintaining-state-with-key)
+- **Vedi anche** [Guida - Rendering di liste - Mantenere lo stato con `key`](/guide/essentials/list#maintaining-state-with-key)
 
 ## ref {#ref}
 
-Denotes a [template ref](/guide/essentials/template-refs).
+Indica un [template ref](/guide/essentials/template-refs).
 
-- **Expects:** `string | Function`
+- **Valore atteso:** `string | Function`
 
-- **Details**
+- **Dettagli**
 
-  `ref` is used to register a reference to an element or a child component.
+  `ref` è usato per registrare un riferimento a un elemento o a un componente figlio.
 
-  In Options API, the reference will be registered under the component's `this.$refs` object:
+  Nella Options API, il riferimento sarà registrato nell'oggetto `this.$refs` del componente:
 
   ```vue-html
   <!-- stored as this.$refs.p -->
   <p ref="p">hello</p>
   ```
 
-  In Composition API, the reference will be stored in a ref with matching name:
+  Nella Composition API, il riferimento sarà memorizzato in un ref con nome corrispondente:
 
   ```vue
   <script setup>
-  import { ref } from 'vue'
+  import { useTemplateRef } from 'vue'
 
-  const p = ref()
+  const pRef = useTemplateRef('p')
   </script>
 
   <template>
@@ -68,34 +68,36 @@ Denotes a [template ref](/guide/essentials/template-refs).
   </template>
   ```
 
-  If used on a plain DOM element, the reference will be that element; if used on a child component, the reference will be the child component instance.
+  Se usato su un semplice elemento DOM, il riferimento sarà quell'elemento; se usato su un componente figlio, il riferimento sarà l'istanza del componente figlio.
 
-  Alternatively `ref` can accept a function value which provides full control over where to store the reference:
+  In alternativa, `ref` può accettare un valore funzione, che offre pieno controllo su dove memorizzare il riferimento:
 
   ```vue-html
   <ChildComponent :ref="(el) => child = el" />
   ```
 
-  An important note about the ref registration timing: because the refs themselves are created as a result of the render function, you must wait until the component is mounted before accessing them.
+  Una nota importante sui tempi di registrazione dei ref: poiché i ref stessi sono creati come risultato della funzione di rendering, è necessario attendere che il componente sia montato prima di accedervi.
 
-  `this.$refs` is also non-reactive, therefore you should not attempt to use it in templates for data-binding.
+  Anche `this.$refs` non è reattivo, quindi non dovrebbe essere usato nei template per il data-binding.
 
-- **See also**
-  - [Guide - Template Refs](/guide/essentials/template-refs)
-  - [Guide - Typing Template Refs](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
-  - [Guide - Typing Component Template Refs](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
+- **Vedi anche**
+  - [Guida - Template Refs](/guide/essentials/template-refs)
+  - [Guida - Tipizzare i Template Refs](/guide/typescript/composition-api#typing-template-refs) <sup class="vt-badge ts" />
+  - [Guida - Tipizzare i Template Refs dei componenti](/guide/typescript/composition-api#typing-component-template-refs) <sup class="vt-badge ts" />
 
 ## is {#is}
 
-Used for binding [dynamic components](/guide/essentials/component-basics#dynamic-components).
+Usato per collegare [componenti dinamici](/guide/essentials/component-basics#dynamic-components).
 
-- **Expects:** `string | Component`
+- **Valore atteso:** `string | Component`
 
-- **Usage on native elements** <sup class="vt-badge">3.1+</sup>
+- **Uso su elementi nativi**
+ 
+  - Supportato solo in 3.1+
 
-  When the `is` attribute is used on a native HTML element, it will be interpreted as a [Customized built-in element](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example), which is a native web platform feature.
+  Quando l'attributo `is` è usato su un elemento HTML nativo, sarà interpretato come un [elemento integrato personalizzato](https://html.spec.whatwg.org/multipage/custom-elements.html#custom-elements-customized-builtin-example), che è una funzionalità nativa della piattaforma web.
 
-  There is, however, a use case where you may need Vue to replace a native element with a Vue component, as explained in [DOM Template Parsing Caveats](/guide/essentials/component-basics#dom-template-parsing-caveats). You can prefix the value of the `is` attribute with `vue:` so that Vue will render the element as a Vue component instead:
+  Esiste tuttavia un caso d'uso in cui può essere necessario che Vue sostituisca un elemento nativo con un componente Vue, come spiegato in [Avvertenze sul parsing dei template nel DOM](/guide/essentials/component-basics#in-dom-template-parsing-caveats). È possibile anteporre `vue:` al valore dell'attributo `is`, così che Vue renderizzi invece l'elemento come componente Vue:
 
   ```vue-html
   <table>
@@ -103,7 +105,7 @@ Used for binding [dynamic components](/guide/essentials/component-basics#dynamic
   </table>
   ```
 
-- **See also**
+- **Vedi anche**
 
-  - [Built-in Special Element - `<component>`](/api/built-in-special-elements#component)
-  - [Dynamic Components](/guide/essentials/component-basics#dynamic-components)
+  - [Elemento speciale integrato - `<component>`](/api/built-in-special-elements#component)
+  - [Componenti dinamici](/guide/essentials/component-basics#dynamic-components)
